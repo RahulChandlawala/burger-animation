@@ -77,6 +77,11 @@
   animation: rise 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 
+/* The title waits for the loading screen to lift before rising. */
+:global(html:not([data-ready])) .title {
+  animation-play-state: paused;
+}
+
 .bottom {
   position: absolute;
   bottom: 24px;

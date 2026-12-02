@@ -2,8 +2,8 @@
   position: relative;
   height: clamp(150px, 20vw, 230px);
   overflow: hidden;
-  /* Hero red above, anatomy teal below. */
-  background: linear-gradient(var(--red) 50%, #2a9fa2 50%);
+  /* Hero red above, the cream definition section below. */
+  background: linear-gradient(var(--red) 50%, var(--cream) 50%);
 }
 
 .strip {

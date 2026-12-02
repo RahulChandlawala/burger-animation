@@ -1,0 +1,207 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  transition: translate 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Scalloped hem that shows as the curtain rises. */
+.loader::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  height: 24px;
+  background: radial-gradient(circle at 50% 0, var(--red) 23px, transparent 24px)
+    center top / 48px 24px repeat-x;
+}
+
+.leaving {
+  translate: 0 calc(-100% - 24px);
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(280px, 80vw);
+  transition:
+    translate 0.6s ease-in,
+    opacity 0.5s;
+}
+
+.leaving .content {
+  translate: 0 -80px;
+  opacity: 0;
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 140px;
+}
+
+.burger span {
+  width: 100%;
+  /* Each layer drops in, rests, then clears for the next round. */
+  animation: drop 2.6s infinite both;
+}
+
+.crown {
+  height: 48px;
+  border-radius: 70px 70px 10px 10px;
+  background: radial-gradient(ellipse 4px 2.5px, #fff3da 98%, transparent) 6px
+      4px / 27px 15px,
+    #eda444;
+}
+
+.tomato {
+  height: 11px;
+  border-radius: 5px;
+  background: #ef431f;
+}
+
+.greens {
+  height: 11px;
+  border-radius: 99px;
+  background: #8fce3c;
+}
+
+.cheese {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--yellow);
+}
+
+.patty {
+  height: 22px;
+  border-radius: 12px;
+  background: #5c240f;
+}
+
+.base {
+  height: 24px;
+  border-radius: 8px 8px 24px 24px;
+  background: #eda444;
+}
+
+.shadow {
+  width: 150px;
+  height: 12px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: rgb(58 4 16 / 0.35);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.brand {
+  margin-top: 22px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--yellow);
+}
+
+.brand span {
+  display: inline-block;
+  animation: hop 1.3s ease-in-out infinite;
+}
+
+.track {
+  width: 100%;
+  height: 10px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--ink);
+}
+
+.bar {
+  height: 100%;
+  background: var(--yellow);
+  transform-origin: left;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 10px;
+  font-family: var(--font-condensed), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes drop {
+  0% {
+    opacity: 0;
+    translate: 0 -90px;
+  }
+  14% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1.12 0.7;
+  }
+  20% {
+    translate: 0 -8px;
+    scale: 0.96 1.08;
+  }
+  26%,
+  86% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    scale: 0.4;
+  }
+  50%,
+  80% {
+    scale: 1;
+  }
+}
+
+@keyframes hop {
+  0%,
+  50%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 0 -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger span,
+  .shadow,
+  .brand span {
+    animation: none;
+  }
+
+  .loader {
+    transition: opacity 0.4s;
+  }
+
+  .leaving {
+    translate: none;
+    opacity: 0;
+  }
+}

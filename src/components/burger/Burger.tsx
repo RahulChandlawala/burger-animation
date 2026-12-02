@@ -21,10 +21,13 @@ export type Motion = {
   /** 1 is fully exploded, 0 is stacked. Driven by a spring. */
   spread: number;
   spreadSpeed: number;
+  /** Keeps the burger stacked and still while the loading screen is up. */
+  held: boolean;
 };
 
 /** Advances the spin and the spring by one frame. */
 function step(m: Motion, delta: number) {
+  if (m.held) return;
   if (!m.dragging) {
     // Ease back to a slow idle spin after a flick.
     m.spin = THREE.MathUtils.damp(m.spin, 0.3, 1.8, delta);

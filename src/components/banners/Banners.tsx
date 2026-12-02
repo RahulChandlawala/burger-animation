@@ -28,7 +28,7 @@ const cravings = [
   "One more bite",
 ];
 
-/** Two strips crossing each other, between the hero and the anatomy. */
+/** Two strips crossing each other, below the hero. */
 export function CrossedBanners() {
   return (
     <div className={styles.crossed} aria-hidden="true">

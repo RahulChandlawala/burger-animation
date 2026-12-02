@@ -2,7 +2,8 @@
 
 import { ContactShadows } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent } from "react";
+import { markSceneReady, useRevealed } from "../loader/store";
 import Burger, { type Motion } from "./Burger";
 import styles from "./BurgerScene.module.css";
 import Crumbs from "./Crumbs";
@@ -15,8 +16,14 @@ export default function BurgerScene() {
     dragging: false,
     spread: 0,
     spreadSpeed: 0,
+    held: true,
   });
   const drag = useRef({ x: 0, time: 0, travelled: 0 });
+  const revealed = useRevealed();
+
+  useEffect(() => {
+    motion.current.held = !revealed;
+  }, [revealed]);
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -54,7 +61,11 @@ export default function BurgerScene() {
         motion.current.dragging = false;
       }}
     >
-      <Canvas camera={{ position: [0, 0, 9], fov: 35 }} dpr={[1, 2]}>
+      <Canvas
+        camera={{ position: [0, 0, 9], fov: 35 }}
+        dpr={[1, 2]}
+        onCreated={markSceneReady}
+      >
         <ambientLight intensity={0.9} />
         <hemisphereLight args={["#fff6e0", "#7a1028", 0.8]} />
         <directionalLight position={[3, 5, 4]} intensity={2.2} />
