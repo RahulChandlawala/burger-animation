@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Burger with a bite out of it for anything clickable, top of the bun at 16,3 -->
+  <defs>
+    <path id="shape" d="M4 15C4 7.500 9 3 16 3s12 4.500 12 12zM3 16h26v3H3zM4 19h24v5H4zM4 25h24c0 3-2 4-4 4H8c-2 0-4-1-4-4z"/>
+    <clipPath id="outline">
+      <path d="M4 15C4 7.500 9 3 16 3s12 4.500 12 12zM2 14h28v6H2zM3 18h26v7H3zM3 24h26c0 4-2.500 6-5 6H8c-2.500 0-5-2-5-6z"/>
+    </clipPath>
+    <mask id="bite" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+      <rect width="32" height="32" fill="#fff"/>
+      <circle cx="21.500" cy="3" r="3.500"/>
+      <circle cx="27" cy="8" r="5.500"/>
+      <circle cx="30" cy="15" r="4"/>
+    </mask>
+  </defs>
+  <g mask="url(#bite)">
+    <use href="#shape" fill="#fff3da" stroke="#fff3da" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M4 15C4 7.500 9 3 16 3s12 4.500 12 12z" fill="#ffb915" stroke="#3a1218" stroke-width="1.500" stroke-linejoin="round"/>
+    <g fill="#fff3da">
+      <ellipse cx="10.500" cy="10.500" rx="1.600" ry="1"/>
+      <ellipse cx="15.500" cy="7.500" rx="1.600" ry="1"/>
+      <ellipse cx="18" cy="12" rx="1.600" ry="1"/>
+    </g>
+    <rect x="3" y="15.500" width="26" height="3.500" rx="1.750" fill="#8fce3c"/>
+    <rect x="4" y="19.500" width="24" height="5" rx="2.500" fill="#3a1218"/>
+    <path d="M4 25.500h24c0 2.500-2 3.500-4 3.500H8c-2 0-4-1-4-3.500z" fill="#ffb915" stroke="#3a1218" stroke-width="1"/>
+    <!-- Edge of the bite -->
+    <g clip-path="url(#outline)" fill="none" stroke="#3a1218" stroke-width="2.500">
+      <circle cx="21.500" cy="3" r="3.500"/>
+      <circle cx="27" cy="8" r="5.500"/>
+      <circle cx="30" cy="15" r="4"/>
+    </g>
+  </g>
+</svg>

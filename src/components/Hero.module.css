@@ -15,6 +15,8 @@
   inset: 0;
   z-index: -1;
   background: var(--red-light);
+  /* Fade out before the bottom, so the rays leave no edge above the banners. */
+  mask-image: linear-gradient(#000 60%, transparent 96%);
   clip-path: polygon(
     84% 48%,
     90% 48%,

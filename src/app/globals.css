@@ -4,6 +4,10 @@
   --yellow: #ffb915;
   --cream: #fff3da;
   --ink: #3a1218;
+  /* Banner and dictionary entry */
+  --paper: #efefe3;
+  --tomato: #f0421c;
+  --char: #1d1210;
 }
 
 * {
@@ -14,6 +18,20 @@
 
 html {
   scroll-behavior: smooth;
+  /* The numbers are the click point; the keyword is the fallback. */
+  cursor:
+    url("/cursors/burger.svg") 16 3,
+    auto;
+}
+
+/* Take a bite over anything clickable. */
+a[href],
+button:not(:disabled),
+summary,
+[role="button"] {
+  cursor:
+    url("/cursors/bitten.svg") 16 3,
+    pointer;
 }
 
 body {
@@ -22,6 +40,12 @@ body {
   background: var(--red);
   font-family: var(--font-body), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Highlight color for selected text. */
+::selection {
+  color: var(--ink);
+  background: var(--yellow);
 }
 
 a {

@@ -121,3 +121,9 @@
     rotate: 45deg;
   }
 }
+
+/* The default yellow highlight would vanish on this yellow background. */
+.section ::selection {
+  color: var(--cream);
+  background: var(--ink);
+}

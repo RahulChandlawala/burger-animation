@@ -7,14 +7,26 @@ type StripProps = {
 };
 
 function Strip({ words, mark, className }: StripProps) {
-  const half = words.map((word) => `${word} ${mark} `).join("").repeat(3);
+  // Repeated so that one half is always much wider than the screen.
+  const items = [...words, ...words, ...words];
 
   return (
     <div className={`${styles.strip} ${className}`}>
-      <div className={styles.track}>
-        {/* Two identical halves let the loop repeat without a jump. */}
-        <span>{half}</span>
-        <span>{half}</span>
+      {/* The outer layer is pushed by scrolling, the inner one by time. */}
+      <div className={styles.drift}>
+        <div className={styles.track}>
+          {/* Two identical halves let the loop repeat without a jump. */}
+          {[0, 1].map((half) => (
+            <span key={half} className={styles.half}>
+              {items.map((word, i) => (
+                <span key={i} className={styles.item}>
+                  {word}
+                  <i className={styles.mark}>{mark}</i>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -28,12 +40,20 @@ const cravings = [
   "One more bite",
 ];
 
-/** Two strips crossing each other, below the hero. */
-export function CrossedBanners() {
+/** Two crossing strips below the hero that level out as the page scrolls. */
+export function HeroBanners() {
   return (
-    <div className={styles.crossed} aria-hidden="true">
-      <Strip words={verbs} mark="✱" className={styles.yellow} />
-      <Strip words={cravings} mark="●" className={styles.cream} />
+    <div className={styles.divider} aria-hidden="true">
+      <Strip
+        words={verbs}
+        mark="✱"
+        className={`${styles.band} ${styles.big}`}
+      />
+      <Strip
+        words={cravings}
+        mark="●"
+        className={`${styles.band} ${styles.small} ${styles.reverse}`}
+      />
     </div>
   );
 }

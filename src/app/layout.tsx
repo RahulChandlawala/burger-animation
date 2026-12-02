@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -20,8 +21,36 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "PILED — Burger Bar",
-  description: "Griddle-pressed burgers, piled high.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "burger bar",
+    "smash burgers",
+    "burger menu",
+    "fries and shakes",
+    "PILED",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: site.color,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

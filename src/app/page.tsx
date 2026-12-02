@@ -1,5 +1,5 @@
 import Anatomy from "@/components/anatomy/Anatomy";
-import { Banner, CrossedBanners } from "@/components/banners/Banners";
+import { Banner, HeroBanners } from "@/components/banners/Banners";
 import Definition from "@/components/definition/Definition";
 import Footer from "@/components/footer/Footer";
 import Hero from "@/components/Hero";
@@ -15,7 +15,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <CrossedBanners />
+        <HeroBanners />
         <Definition />
         <Anatomy />
         <Menu />

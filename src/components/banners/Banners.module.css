@@ -1,57 +1,134 @@
-.crossed {
+.divider {
+  /* Overlap both neighbours, so half-pixel edges leave no hairline. */
   position: relative;
-  height: clamp(150px, 20vw, 230px);
-  overflow: hidden;
-  /* Hero red above, the cream definition section below. */
-  background: linear-gradient(var(--red) 50%, var(--cream) 50%);
+  margin-block: -1px;
+  padding-block: clamp(56px, 6vw, 90px) clamp(68px, 7vw, 110px);
+  /* clip rather than hidden, which would turn this into a scroll container. */
+  overflow: clip;
+  background: var(--paper);
+  view-timeline-name: --bands;
 }
 
 .strip {
   overflow: hidden;
-  padding-block: 12px;
+  padding-block: clamp(10px, 1.1vw, 18px);
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(22px, 3.6vw, 40px);
+  font-size: clamp(20px, 2.6vw, 38px);
   font-weight: 900;
   line-height: 1.2;
   text-transform: uppercase;
 }
 
-/* Wider than the screen, so the tilted ends stay out of sight. */
-.crossed .strip {
-  position: absolute;
-  top: 50%;
-  left: -5%;
-  width: 110%;
-  translate: 0 -50%;
-  box-shadow: 0 8px 18px rgb(50 0 12 / 0.25);
-}
-
 .track {
   display: flex;
   width: max-content;
-  white-space: pre;
-  animation: scroll 32s linear infinite;
+  animation: scroll 40s linear infinite;
 }
 
-.yellow {
-  color: var(--ink);
-  background: var(--yellow);
-  rotate: -3.5deg;
+.half {
+  display: flex;
 }
 
-.cream {
-  color: var(--red);
-  background: var(--cream);
-  rotate: 3.5deg;
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding-right: 0.8em;
+  white-space: nowrap;
 }
 
-.cream .track {
-  animation-direction: reverse;
+.mark {
+  font-size: 0.7em;
+  font-style: normal;
 }
 
 .ink {
-  color: var(--yellow);
+  color: var(--cream);
   background: var(--ink);
+}
+
+.ink .mark {
+  color: var(--yellow);
+}
+
+.reverse .track {
+  animation-direction: reverse;
+}
+
+/* Crossing strips below the hero. Wider than the screen, so the tilted ends
+   stay out of sight. */
+.band {
+  position: relative;
+  width: 110%;
+  margin-left: -5%;
+  padding-block: 14px;
+  line-height: 1;
+}
+
+.band .item {
+  gap: 0.35em;
+  padding-right: 0.35em;
+}
+
+.band .mark {
+  font-size: 0.6em;
+}
+
+.band.big {
+  rotate: -6deg;
+  color: var(--cream);
+  background: var(--tomato);
+  font-size: clamp(44px, 7vw, 104px);
+  letter-spacing: -0.02em;
+}
+
+.big .mark {
+  color: var(--yellow);
+}
+
+.big .track {
+  animation-duration: 60s;
+}
+
+.band.small {
+  margin-top: -10px;
+  rotate: 5deg;
+  color: var(--yellow);
+  background: var(--char);
+  font-family: var(--font-condensed), sans-serif;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 800;
+}
+
+.small .mark {
+  color: var(--tomato);
+}
+
+.small .track {
+  animation-duration: 50s;
+}
+
+/* Where supported, scrolling levels the strips and pushes the words along. */
+@supports (animation-timeline: view()) {
+  .band.big {
+    animation: level-big linear both;
+    animation-timeline: --bands;
+  }
+
+  .band.small {
+    animation: level-small linear both;
+    animation-timeline: --bands;
+  }
+
+  .big .drift {
+    animation: push-left linear both;
+    animation-timeline: --bands;
+  }
+
+  .small .drift {
+    animation: push-right linear both;
+    animation-timeline: --bands;
+  }
 }
 
 @keyframes scroll {
@@ -60,8 +137,42 @@
   }
 }
 
+@keyframes level-big {
+  from {
+    rotate: -9deg;
+  }
+
+  to {
+    rotate: -3deg;
+  }
+}
+
+@keyframes level-small {
+  from {
+    rotate: 8deg;
+  }
+
+  to {
+    rotate: 2deg;
+  }
+}
+
+@keyframes push-left {
+  to {
+    translate: -400px 0;
+  }
+}
+
+@keyframes push-right {
+  from {
+    translate: -400px 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .track {
+  .track,
+  .band,
+  .band .drift {
     animation: none;
   }
 }

@@ -280,3 +280,8 @@
     overflow-x: auto;
   }
 }
+
+.yellow ::selection {
+  color: var(--cream);
+  background: var(--red);
+}

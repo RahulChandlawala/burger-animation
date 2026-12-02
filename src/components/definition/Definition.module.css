@@ -1,84 +1,95 @@
 .section {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
-  padding: 110px clamp(16px, 4vw, 40px) 140px;
-  color: var(--ink);
-  background: var(--cream);
+  z-index: 1;
+  /* The spinning badge's corners must not widen the page on small screens. */
+  overflow-x: clip;
+  padding: 40px clamp(16px, 4vw, 40px) 180px;
+  color: var(--char);
+  background: var(--paper);
 }
 
 /* Scalloped edge leading into the teal section below. */
 .section::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 24px;
-  background: radial-gradient(
-      circle at 50% 100%,
-      #2a9fa2 23px,
-      transparent 24px
-    )
-    center bottom / 48px 24px repeat-x;
+  /* A pixel past the section, over the teal one, so no hairline shows. */
+  inset: auto 0 -1px;
+  height: 25px;
+  background:
+    linear-gradient(#2a9fa2, #2a9fa2) bottom / 100% 3px no-repeat,
+    radial-gradient(circle at 50% 100%, #2a9fa2 23px, transparent 24px) center
+      top / 48px 24px repeat-x;
 }
 
-.entry {
-  /* Share the row with the badge, wrapping only on narrow screens. */
-  flex: 1 1 460px;
-  max-width: 800px;
+.card {
+  position: relative;
+  max-width: 980px;
+  margin-inline: auto;
 }
 
-.entry h2 {
+.word {
+  display: flex;
+  width: fit-content;
+  /* Letters rise out of this edge. */
+  overflow: clip;
+  padding-block: 0.04em;
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(72px, 15vw, 180px);
+  font-size: clamp(72px, 10.5vw, 150px);
   font-weight: 900;
   line-height: 0.95;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   color: var(--red);
+  view-timeline-name: --word;
+}
+
+.word span {
+  display: block;
+  transform-origin: bottom center;
 }
 
 .meta {
-  margin-top: 12px;
+  margin: 12px 0 34px;
   font-family: var(--font-condensed), sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #e8421f;
+  color: var(--tomato);
 }
 
 .meaning {
-  margin-top: 28px;
+  max-width: 880px;
   font-family: var(--font-condensed), sans-serif;
-  font-size: clamp(24px, 3.2vw, 38px);
+  font-size: clamp(26px, 3.4vw, 46px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.12;
+  view-timeline-name: --meaning;
 }
 
 .synonyms {
-  margin-top: 28px;
-  font-size: 17px;
+  margin-top: 30px;
+  font-size: clamp(16px, 1.6vw, 20px);
   line-height: 1.5;
 }
 
 .badge {
-  position: relative;
+  position: absolute;
+  top: 40%;
+  right: -100px;
   display: grid;
   place-items: center;
-  width: clamp(130px, 16vw, 190px);
+  width: clamp(110px, 14vw, 180px);
   aspect-ratio: 1;
-  margin-inline: auto;
   border-radius: 50%;
-  background: #ef431f;
+  background: var(--tomato);
   box-shadow: 0 14px 26px rgb(50 0 12 / 0.2);
 }
 
 .badge svg {
   position: absolute;
   inset: 0;
-  animation: turn 16s linear infinite;
+  animation: turn 18s linear infinite;
 }
 
 .badge text {
@@ -89,23 +100,45 @@
 }
 
 .badge span {
-  font-size: 44px;
+  font-size: clamp(30px, 3.4vw, 44px);
   color: var(--yellow);
 }
 
-/* Where supported, the text rises into place as it scrolls into view. */
-@supports (animation-timeline: view()) {
-  .entry > * {
-    animation: reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 100%;
+/* Narrower screens: the badge moves up beside the title, clear of the text. */
+@media (max-width: 1200px) {
+  .badge {
+    top: -30px;
+    right: 0;
   }
 }
 
-@keyframes reveal {
+/* Where supported, letters swing up and words darken as you scroll. */
+@supports (animation-timeline: view()) {
+  .word span {
+    animation: swing linear both;
+    animation-timeline: --word;
+    animation-range: cover calc(8% + var(--i) * 2%) cover
+      calc(24% + var(--i) * 2%);
+  }
+
+  .meaning span {
+    animation: darken linear both;
+    animation-timeline: --meaning;
+    animation-range: cover calc(12% + var(--at) * 32%) cover
+      calc(18% + var(--at) * 32%);
+  }
+}
+
+@keyframes swing {
   from {
-    opacity: 0;
-    translate: 0 50px;
+    translate: 0 105%;
+    rotate: var(--lean);
+  }
+}
+
+@keyframes darken {
+  from {
+    opacity: 0.15;
   }
 }
 
@@ -117,7 +150,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .badge svg,
-  .entry > * {
+  .word span,
+  .meaning span {
     animation: none;
   }
 }
