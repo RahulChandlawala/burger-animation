@@ -1,0 +1,37 @@
+.preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stack,
+.layer {
+  transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+/* A new ingredient falls into its place. */
+.drop {
+  animation: drop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+.still .drop {
+  animation: none;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack,
+  .layer {
+    transition: none;
+  }
+
+  .drop {
+    animation: none;
+  }
+}

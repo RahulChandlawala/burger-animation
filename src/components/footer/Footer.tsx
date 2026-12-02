@@ -2,7 +2,7 @@ import styles from "./Footer.module.css";
 
 // Placeholder details: swap in the real address and links.
 const ADDRESS = "12 Sample Street, Your Town";
-const ORDER_URL = "#order";
+const ORDER_URL = "/build";
 const DIRECTIONS_URL = "#order";
 
 const ticker = "Pressed · Piled · Sauced · Served · ";
@@ -24,7 +24,7 @@ export default function Footer() {
         <p>Tuesday to Sunday from 11:30. Walk right in.</p>
         <div className={styles.actions}>
           <a href={ORDER_URL} className={styles.primary}>
-            Order online
+            Build your burger
           </a>
           <a href={DIRECTIONS_URL} className={styles.secondary}>
             Directions

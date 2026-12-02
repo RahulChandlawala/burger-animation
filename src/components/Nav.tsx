@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./Nav.module.css";
 
 const links = [
@@ -37,9 +38,9 @@ export default function Nav() {
         ))}
       </nav>
 
-      <a href="#order" className={styles.order}>
-        Order now
-      </a>
+      <Link href="/build" className={styles.order}>
+        Build yours
+      </Link>
     </header>
   );
 }

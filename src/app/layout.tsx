@@ -57,6 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Lets route changes jump straight to the top despite smooth scrolling.
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${barlow.variable} ${sourceSans.variable}`}
     >
       <body>{children}</body>
