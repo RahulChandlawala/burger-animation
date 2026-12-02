@@ -1,0 +1,123 @@
+.section {
+  position: relative;
+  padding: 130px clamp(16px, 4vw, 40px) 110px;
+  color: var(--ink);
+  background: var(--yellow);
+  text-transform: uppercase;
+}
+
+.heading {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.heading p {
+  font-family: var(--font-condensed), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.heading h2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(64px, 15vw, 180px);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--red);
+}
+
+.list {
+  max-width: 860px;
+  margin: 28px auto 0;
+  border-top: 3px solid var(--ink);
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 22px 14px;
+  border-bottom: 3px solid var(--ink);
+  font-family: var(--font-condensed), sans-serif;
+  font-size: clamp(22px, 3.4vw, 38px);
+  font-weight: 800;
+  transition: padding 0.2s;
+}
+
+.list li:hover {
+  padding-inline: 26px;
+}
+
+.list li.today {
+  color: var(--cream);
+  background: var(--red);
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.day em {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-style: normal;
+  color: var(--ink);
+  background: var(--yellow);
+  rotate: -5deg;
+}
+
+.sticker {
+  position: absolute;
+  top: 96px;
+  right: clamp(16px, 8vw, 140px);
+  display: grid;
+  place-items: center;
+  width: clamp(90px, 13vw, 150px);
+  aspect-ratio: 1;
+}
+
+/* A spiky badge made of two overlapping squares. */
+.sticker::before,
+.sticker::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: var(--red);
+  animation: turn 14s linear infinite;
+}
+
+.sticker::after {
+  animation-delay: -1.75s;
+}
+
+.sticker span {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(20px, 3vw, 34px);
+  font-weight: 900;
+  color: var(--cream);
+  rotate: -10deg;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker::before {
+    animation: none;
+  }
+
+  .sticker::after {
+    animation: none;
+    rotate: 45deg;
+  }
+}

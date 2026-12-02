@@ -1,0 +1,115 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--red);
+  text-align: center;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 120px 16px 56px;
+}
+
+.kicker {
+  font-family: var(--font-condensed), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.content h2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(80px, min(20vw, 28vh), 260px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.content address {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.actions a {
+  padding: 14px 30px;
+  border: 3px solid var(--yellow);
+  border-radius: 99px;
+  transition:
+    scale 0.2s,
+    rotate 0.2s;
+}
+
+.actions a:hover {
+  scale: 1.06;
+  rotate: -2deg;
+}
+
+.primary {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+.secondary {
+  color: var(--yellow);
+}
+
+.ticker {
+  display: flex;
+  width: max-content;
+  padding-block: 12px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: pre;
+  color: var(--ink);
+  background: var(--yellow);
+  animation: scroll 24s linear infinite;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px clamp(16px, 4vw, 40px);
+  font-size: 13px;
+  background: var(--ink);
+}
+
+@keyframes scroll {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+}

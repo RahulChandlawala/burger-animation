@@ -1,0 +1,282 @@
+.section {
+  background: var(--red);
+}
+
+.pinned {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: min(5vh, 44px);
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 80px;
+}
+
+.backdrop {
+  position: absolute;
+  top: 55%;
+  inset-inline: 0;
+  z-index: -1;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: var(--font-display), sans-serif;
+  font-size: 32vw;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--red-light);
+  user-select: none;
+}
+
+.heading {
+  padding-inline: clamp(16px, 4vw, 40px);
+  text-transform: uppercase;
+}
+
+.heading p {
+  font-family: var(--font-condensed), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.heading h2 {
+  margin-top: 6px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(28px, min(4.6vw, 7vh), 60px);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--yellow);
+}
+
+.track {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 32px);
+  width: max-content;
+  padding: 16px clamp(16px, 4vw, 40px);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: clamp(250px, 26vw, 330px);
+  height: clamp(340px, 54vh, 460px);
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: 0 22px 34px rgb(50 0 12 / 0.35);
+  rotate: -1.5deg;
+  transition:
+    rotate 0.25s,
+    transform 0.25s;
+}
+
+.card:nth-child(even) {
+  rotate: 1.5deg;
+}
+
+.card:hover {
+  rotate: 0deg;
+  transform: translateY(-12px);
+}
+
+.orange {
+  color: var(--cream);
+  background: #ef431f;
+}
+
+.yellow {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
+.teal {
+  color: var(--cream);
+  background: #2a9fa2;
+}
+
+.cream {
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.ink {
+  color: var(--cream);
+  background: var(--ink);
+}
+
+.index {
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.price {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--red);
+  background: var(--cream);
+  box-shadow: 0 4px 10px rgb(50 0 12 / 0.2);
+  rotate: 10deg;
+}
+
+.art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.card h3 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.card > p {
+  margin-top: 8px;
+  min-height: 2.8em;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Burger drawing */
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 140px;
+  transition: gap 0.25s;
+}
+
+.card:hover .burger {
+  gap: 9px;
+}
+
+.burger span {
+  flex: none;
+  width: 100%;
+}
+
+.crown {
+  height: 40px;
+  border-radius: 70px 70px 10px 10px;
+  background: #eda444;
+}
+
+.base {
+  height: 20px;
+  border-radius: 8px 8px 22px 22px;
+  background: #eda444;
+}
+
+.patty {
+  height: 19px;
+  border-radius: 10px;
+  background: #5c240f;
+}
+
+.cheese {
+  height: 9px;
+  border-radius: 3px;
+  background: #ffc61a;
+  box-shadow: 0 0 0 1px #e89400;
+}
+
+.greens {
+  height: 10px;
+  border-radius: 99px;
+  background: #7fc42f;
+}
+
+.tomato {
+  height: 10px;
+  border-radius: 4px;
+  background: #e32b1f;
+}
+
+.bacon {
+  height: 11px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    100deg,
+    #a8321c 0 14px,
+    #f2a089 14px 20px
+  );
+}
+
+.sauce {
+  height: 7px;
+  border-radius: 99px;
+  background: #fff0d2;
+}
+
+/* Fries and shake drawing */
+
+.side {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.fries {
+  position: relative;
+  width: 72px;
+  height: 70px;
+  border-radius: 4px 4px 14px 14px;
+  background: var(--cream);
+}
+
+.fries::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 6px;
+  width: 60px;
+  height: 42px;
+  background: repeating-linear-gradient(90deg, #ffc61a 0 9px, transparent 9px 12px);
+}
+
+.shake {
+  position: relative;
+  width: 56px;
+  height: 104px;
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+
+.shake::before {
+  content: "";
+  position: absolute;
+  inset: 34% 0 30%;
+  background: var(--yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinned {
+    position: static;
+  }
+
+  .track {
+    width: auto;
+    overflow-x: auto;
+  }
+}

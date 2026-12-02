@@ -1,0 +1,67 @@
+.crossed {
+  position: relative;
+  height: clamp(150px, 20vw, 230px);
+  overflow: hidden;
+  /* Hero red above, anatomy teal below. */
+  background: linear-gradient(var(--red) 50%, #2a9fa2 50%);
+}
+
+.strip {
+  overflow: hidden;
+  padding-block: 12px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(22px, 3.6vw, 40px);
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Wider than the screen, so the tilted ends stay out of sight. */
+.crossed .strip {
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  width: 110%;
+  translate: 0 -50%;
+  box-shadow: 0 8px 18px rgb(50 0 12 / 0.25);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  white-space: pre;
+  animation: scroll 32s linear infinite;
+}
+
+.yellow {
+  color: var(--ink);
+  background: var(--yellow);
+  rotate: -3.5deg;
+}
+
+.cream {
+  color: var(--red);
+  background: var(--cream);
+  rotate: 3.5deg;
+}
+
+.cream .track {
+  animation-direction: reverse;
+}
+
+.ink {
+  color: var(--yellow);
+  background: var(--ink);
+}
+
+@keyframes scroll {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

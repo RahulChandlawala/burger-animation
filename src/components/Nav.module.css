@@ -1,0 +1,83 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(16px, 4vw, 40px);
+  font-family: var(--font-condensed), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  /* Keeps the yellow disc and button visible over the yellow section. */
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.logo svg {
+  display: block;
+  transition: rotate 0.6s ease;
+}
+
+.logo:hover svg {
+  rotate: 180deg;
+}
+
+.ringText {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+.initial {
+  font-family: var(--font-display), sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  fill: var(--cream);
+}
+
+.links {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--ink);
+}
+
+.links a {
+  padding: 6px 14px;
+  border-radius: 9px;
+  transition: background 0.2s;
+}
+
+.links a:hover {
+  background: rgb(255 243 218 / 0.14);
+}
+
+.order {
+  padding: 12px 22px;
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--ink);
+  transition: scale 0.2s;
+}
+
+.order:hover {
+  scale: 1.06;
+}
+
+@media (max-width: 640px) {
+  .links {
+    display: none;
+  }
+}
